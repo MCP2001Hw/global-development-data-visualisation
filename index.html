@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Visualisation - Group 2</title>
+    <script src="libs/d3/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body style="background-color: rgb(244, 239, 233)">
+    <header style="
+        text-align: center;
+        margin-bottom: 30px;
+        background-color: rgb(218, 218, 190);
+      ">
+      <h1>Global Economic Development, Stability and Environmental Impact</h1>
+      <h2>F20DV Group 2</h2>
+      <p> Group members: ​Craig Hendrie H00396092, ​Yong Ka Pao H00464618, ​Phang Lehenn H00464616, ​Min Cheng Piao H00404386 </p>
+    </header>
+    <div id="slideshow-container">
+      <div class="slide active">
+        <div class="story-explain story1">
+          <h2>The Global Landscape: Wealth vs. Emissions</h2>
+          <p class="narrative-text"> The global economic engine undergone a significant change between 1980 and 2018. This graphic contrasts <strong>Total GDP</strong> and <strong>Total CO2 Emissions.</strong>. You can see how productivity shifts geographically and the high environmental cost of rapid economic growth by shifting the slider. </p>
+          <div class="insight-box"><strong>Key Insight:</strong> Look for "Dark Purple" regions—these are the high-GDP, high-emission leaders. </div>
+        </div>
+        <main>
+          <section id="map-section">
+            <div id="map-wrapper" class="viz-wrapper">
+              <div id="map-search-container" class="search-container"><input type="text" id="map-country-search" class="search-input" placeholder="Search country..." />
+                <div id="search-results" class="search-results"></div>
+                <div id="map-selected-countries-list"></div>
+              </div>
+              <div id="map1"></div>
+            </div>
+            <div id="map-controls" class="viz-controls"><label for="map-year-slider">Year: <span id="year-label">1980</span></label><br /><input type="range" id="map-year-slider" min="1980" max="2018" value="1980" step="1" /><button id="map-play">Play</button></div>
+          </section>
+        <p>Notes: Some countries may not be displayed due to data limitations.</p>
+        <p>Source: <a href="https://www.kaggle.com/datasets/mackness/global-gdp-and-co-emissions-dataset-19602022?select=gdp_co2_by_country.csv">Kaggle</a></p>
+      </div>
+      <div class="slide">
+        <div class="story-explain story2">
+          <h2>The Efficiency of Growth</h2>
+          <p class="narrative-text"> Does a better life necessarily come with more money? The "efficiency" of the country's wealth is examined in this graphic. We can determine whether countries have high living standards by comparing <strong>GDP per capita</strong> with <strong>CO₂ per capita</strong> and <strong>Life Expectancy</strong> while reducing their impact on the environment. </p>
+          <div class="insight-box"><strong>Key Insight:</strong> Examine the "Preston Curve" in the Life Expectancy perspective: improvements in health occur quickly at lower income levels but start to level off as countries get richer. </div>
+        </div>
+        <section id="scatter-section">
+          <div id="scatter-wrapper" class="viz-wrapper">
+            <div class="flex-center scatter-dropdown-container"><label for="y-axis-select" class="axis-label">Compare GDP per capita with: </label><select id="y-axis-select">
+                <option value="co2">CO₂ per capita</option>
+                <option value="life_exp">Life Expectancy</option>
+              </select></div>
+            <div id="scatter-search-container" class="search-container">
+              <div id="scatter-search-input"><input type="text" id="scatter-country-search" class="search-input" placeholder="Search country..." />
+                <div id="selected-countries-list"></div>
+              </div>
+              <div id="scatter-search-results" class="search-results"></div>
+            </div>
+            <div id="scatter" class="flex-center"></div>
+          </div>
+          <div id="scatter-controls" class="viz-controls"><label for="scatter-slider">Year: <span id="scatter-year-label">1980</span></label><br /><input type="range" id="scatter-slider" min="1980" max="2018" value="1980" step="1" /><button id="scatter-play">Play</button></div>
+        </section>
+        <p>Notes: Some countries may not be displayed due to data limitations.</p>
+        <p id="data-sources">
+          Source: 
+          <span id="source-gdp">
+            <a href="https://www.kaggle.com/datasets/mackness/global-gdp-and-co-emissions-dataset-19602022">Kaggle (GDP/CO₂)</a>
+          </span>
+          <span id="source-economic" style="display: none;">
+            and <a href="https://www.kaggle.com/datasets/adilshamim8/economic-indicators-and-inflation">Kaggle (Life Expectancy)</a>
+          </span>
+        </p>
+      </div>
+      <div class="slide">
+        <div class="story-explain story3">
+          <h2>National Trajectories: The Pulse of a Nation</h2>
+          <p class="narrative-text"> Each country has an unique perspective shaped by crisis and policy. We may observe a country's internal development by monitoring <strong>Life Expectancy, Unemployment, GDP, Electric Power Consumption and CO2 Emissions</strong> over time. This graphic allows you to compare the trajectories of these indicators for a single country or to see how they interact in a combined view. </p>
+          <div class="insight-box"><strong>Key Insight:</strong>Use the "Combined View" to look for "Decoupling," which occurs when a nation's GDP keeps growing but its CO2 emissions start to decline or flatten. </div>
+        </div>
+        <section id="line-section">
+          <div id="line-wrapper" class="viz-wrapper main-border-container">
+            <div class="line-controls-row">
+              <div id="line-search-container">
+                  <div class="input-wrapper">
+                      <input type="text" id="line-country-search" placeholder="Search country...">
+                      <span id="line-search-clear">&times;</span> 
+                  </div>
+                  <div id="line-search-results"></div>
+                </div>
+              <button id="line-view-toggle">Show combined view</button>
+            </div>
+            <div id="line-charts-container">
+              <div id="single-line-wrapper" style="display: none">
+                <div id="line-chart-life" class="flex-center line-chart"></div>
+                <div id="line-chart-unemployment" class="flex-center line-chart"></div>
+                <div id="line-chart-gdp" class="flex-center line-chart"></div>
+                <div id="line-chart-inflation" class="flex-center line-chart"></div>
+                <div id="line-chart-co2" class="flex-center line-chart"></div>
+              </div>
+              <div id="multi-line-wrapper">
+                <div id="line-chart-multi" class="flex-center line-chart"></div>
+                <div id="line-chart-electric-co2" class="flex-center line-chart"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <p>Notes: Some countries and years may not be displayed due to data limitations.</p>
+        <p>Source: <a href="https://www.kaggle.com/datasets/adilshamim8/economic-indicators-and-inflation">Kaggle</a></p>
+      </div>
+      <div class="slide">
+        <div class="story-explain story4">
+          <h2>The Renewable Frontier</h2>
+          <p class="narrative-text"> The shift to "<strong>Renewable Energy</strong>" is our most important tool as we look to the future. This graph illustrates which economic scales are leading the global green transition by tracking the correlation between a nation's share of green energy and its <strong>CO₂ emissions</strong>. </p>
+          <div class="insight-box"><strong>Key Insight:</strong> Evaluate whether environmentally conscious countries are effectively reducing CO2 emissions or whether overall energy consumption is still exceeding green growth. </div>
+        </div>
+        <section id="stacked-area-section">
+          <div id="stacked-area-wrapper" class="viz-wrapper">
+            <div id="stacked-search-container" class="search-container"><input type="text" id="stacked-country-search" class="search-input" placeholder="Search country..." />
+              <div id="stacked-search-results" class="search-results"></div>
+            </div>
+            <div id="stacked-area-chart"></div>
+          </div>
+        </section>
+        <p>Notes: Some countries and years may not be displayed due to data limitations.</p>
+        <p>Source: <a href="https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS">World Bank Group</a> and <a href="https://ourworldindata.org/grapher/renewable-share-energy?tab=table&time=latest&overlay=download-data">Our World in Data</a></p>
+      </div>
+      <div class="nav-controls"><button id="prev-btn" class="nav-btn">❮ Previous</button><span id="slide-number">1 / 4</span><button id="next-btn" class="nav-btn">Next ❯</button></div>
+      </main>
+      <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>
