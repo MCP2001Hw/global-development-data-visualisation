@@ -1,6 +1,6 @@
 # Global Development Data Visualisation
 
-Group project for F20DV Data Visualisation & Analytics — Heriot-Watt University (2024–25).  
+Group project for F20DV Data Visualisation & Analytics — Heriot-Watt University.
 4-person team. My contributions: project lead, dataset sourcing, visual theme, `lineChart.js`, and the inter-chart slideshow/navigation system.
 
 An interactive webpage exploring correlations between GDP, CO₂ emissions, life expectancy, unemployment, and electric power consumption across 38 years of global data (1980–2018).
